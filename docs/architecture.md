@@ -16,7 +16,7 @@ imports three.js.
           │
           ▼
  FormatLoader registry ──► DXF loader (core, MIT)
-          │            └─► DWG loader (cad-viewer-dwg, GPL-3.0, LibreDWG/WASM)
+          │            └─► DWG loader (@cadscene/dwg, GPL-3.0, LibreDWG/WASM)
           ▼
      CadDocument            neutral model: header, layers, blocks, layouts, entities
           │
@@ -36,8 +36,8 @@ imports three.js.
  STL / OBJ file, URL or bytes
           │
           ▼
- FormatLoader<CadScene> ──► STL loader (cad-viewer-3d)
-          │              └─► OBJ loader (cad-viewer-3d)
+ FormatLoader<CadScene> ──► STL loader (@cadscene/3d)
+          │              └─► OBJ loader (@cadscene/3d)
           ▼
       CadScene              meshes (positions, normals, indices) + layers + materials
           │
@@ -54,11 +54,11 @@ imports three.js.
 
 | Package | Depends on | License | Owns |
 | --- | --- | --- | --- |
-| `cad-viewer-core` | nothing at runtime | MIT | model, DXF parser, display list, renderer, `CadViewer`, `CadScene` types |
-| `cad-viewer-dwg` | core (peer), `@mlightcad/libredwg-web` | GPL-3.0 | DWG → `CadDocument` adapter |
-| `cad-viewer-3d` | core (peer), `three` (peer) | MIT | STL/OBJ parsers, scene builder, `Cad3DViewer` |
-| `cad-viewer-vue` | core, `vue` (peer); `cad-viewer-3d` + `three` (optional peers, `/3d`) | MIT | Vue 2D and 3D components |
-| `cad-viewer-react` | core, `react` (peer); `cad-viewer-3d` + `three` (optional peers, `/3d`) | MIT | React 2D and 3D components |
+| `@cadscene/core` | nothing at runtime | MIT | model, DXF parser, display list, renderer, `CadViewer`, `CadScene` types |
+| `@cadscene/dwg` | core (peer), `@mlightcad/libredwg-web` | GPL-3.0 | DWG → `CadDocument` adapter |
+| `@cadscene/3d` | core, `three` (peer) | MIT | STL/OBJ parsers, scene builder, `Cad3DViewer` |
+| `@cadscene/vue` | core, `vue` (peer); `@cadscene/3d` + `three` (optional peers, `/3d`) | MIT | Vue 2D and 3D components |
+| `@cadscene/react` | core, `react` (peer); `@cadscene/3d` + `three` (optional peers, `/3d`) | MIT | React 2D and 3D components |
 
 Rule: **core never imports a format plugin, a framework or three.js.** Plugins register a
 `FormatLoader`; wrappers create a `CadViewer` (2D) or a `Cad3DViewer` (3D). This keeps the
@@ -74,7 +74,7 @@ feel like two unrelated libraries.
 
 | | 2D | 3D |
 | --- | --- | --- |
-| Class | `CadViewer` (core) | `Cad3DViewer` (`cad-viewer-3d`) |
+| Class | `CadViewer` (core) | `Cad3DViewer` (`@cadscene/3d`) |
 | Model | `CadDocument` — planar: `Bounds` is XY, `ViewState` is centre + scale | `CadScene` — `CadMesh` with positions, optional normals and indices, `Bounds3` |
 | Backend | Canvas2D, zero runtime dependencies | WebGL through three.js (optional peer) |
 | Formats | DXF built in, DWG through the optional GPL plugin, plus registered loaders | STL and OBJ built in, plus registered `FormatLoader<CadScene>` loaders |

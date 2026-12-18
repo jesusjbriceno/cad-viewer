@@ -1,12 +1,21 @@
 import {
   type CadDocument,
   type CadEntity,
+  type CadScene,
   createEmptyDocument,
   createModelLayout,
   dxfLoader,
 } from "@cadscene/core";
 import { describe, expect, it } from "vitest";
 import { has3dFaces, sceneFromDocument } from "../src/fromDocument";
+
+const firstMesh = (scene: CadScene) => {
+  const mesh = scene.meshes[0];
+  if (!mesh) {
+    throw new Error("expected at least one mesh");
+  }
+  return mesh;
+};
 
 const base = { layer: "0", color: { kind: "byLayer" } } as const;
 
@@ -70,9 +79,9 @@ describe("sceneFromDocument", () => {
     );
     expect(scene.format).toBe("dxf");
     expect(scene.meshes).toHaveLength(1);
-    expect(trianglesOf(scene.meshes[0]!.positions)).toBe(2);
+    expect(trianglesOf(firstMesh(scene).positions)).toBe(2);
     // Two triangles over the quad: 6 vertices, 18 floats.
-    expect(Array.from(scene.meshes[0]!.positions.slice(0, 9))).toEqual([
+    expect(Array.from(firstMesh(scene).positions.slice(0, 9))).toEqual([
       0, 0, 0, 10, 0, 0, 10, 10, 5,
     ]);
     expect(scene.bounds).toEqual({ minX: 0, minY: 0, minZ: 0, maxX: 10, maxY: 10, maxZ: 5 });
@@ -88,8 +97,8 @@ describe("sceneFromDocument", () => {
         ]),
       ),
     );
-    expect(trianglesOf(scene.meshes[0]!.positions)).toBe(1);
-    expect(Array.from(scene.meshes[0]!.positions)).toEqual([0, 0, 0, 2, 0, 0, 0, 2, 0]);
+    expect(trianglesOf(firstMesh(scene).positions)).toBe(1);
+    expect(Array.from(firstMesh(scene).positions)).toEqual([0, 0, 0, 2, 0, 0, 0, 2, 0]);
   });
 
   it("groups faces by layer with the default material and visible layers", () => {
@@ -205,7 +214,7 @@ describe("sceneFromDocument — end to end from a DXF file", () => {
     const scene = sceneFromDocument(document);
     expect(scene.meshes).toHaveLength(1);
     expect(scene.meshes[0]?.layer).toBe("TERRAIN");
-    expect(scene.meshes[0]!.positions.length / 9).toBe(2);
+    expect(firstMesh(scene).positions.length / 9).toBe(2);
     expect(scene.bounds).toEqual({ minX: 0, minY: 0, minZ: 0, maxX: 10, maxY: 10, maxZ: 5 });
   });
 });

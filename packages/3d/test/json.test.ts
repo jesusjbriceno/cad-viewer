@@ -61,10 +61,13 @@ describe("sceneFromJson", () => {
     expect(restored.layers).toEqual(original.layers);
     expect(restored.materials).toEqual(original.materials);
     expect(restored.meshes).toHaveLength(2);
-    expect(Array.from(restored.meshes[0]!.positions)).toEqual(
-      Array.from(original.meshes[0]!.positions),
+    const [originalFirst, originalSecond] = original.meshes;
+    const [restoredFirst, restoredSecond] = restored.meshes;
+    expect(Array.from(restoredFirst?.positions ?? [])).toEqual(
+      Array.from(originalFirst?.positions ?? []),
     );
-    expect(Array.from(restored.meshes[1]!.indices ?? [])).toEqual([0, 1, 2, 1, 3, 2]);
+    expect(restoredSecond?.indices).toEqual(originalSecond?.indices);
+    expect(Array.from(restoredSecond?.indices ?? [])).toEqual([0, 1, 2, 1, 3, 2]);
     expect(restored.bounds).toEqual(original.bounds);
     expect(restored.unsupported).toEqual(original.unsupported);
     expect(restored.metadata).toEqual(original.metadata);
