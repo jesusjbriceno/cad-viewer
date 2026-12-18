@@ -10,6 +10,9 @@ three.js.
 
 > **Status:** early development (`0.x`). APIs may change between minor versions.
 
+> **Not yet on npm:** the `@cadscene/*` packages are built from this repository. Clone it and
+> run the sandbox (`pnpm install && pnpm dev`) to try them; link a package with `pnpm add ./packages/core`.
+
 ## Packages
 
 | Package | What it is | License |

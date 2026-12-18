@@ -1,7 +1,7 @@
 {
   "name": "@cadscene/vue",
   "version": "0.4.0",
-  "description": "Vue 3 component for the view-only CAD viewer (DWG/DXF).",
+  "description": "Vue 3 components for the view-only CAD viewer (DWG/DXF and STL/OBJ).",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,

@@ -1,7 +1,7 @@
 {
   "name": "@cadscene/react",
   "version": "0.4.0",
-  "description": "React component for the view-only CAD viewer (DWG/DXF).",
+  "description": "React components for the view-only CAD viewer (DWG/DXF and STL/OBJ).",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,

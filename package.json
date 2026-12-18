@@ -2,7 +2,7 @@
   "name": "cad-viewer-monorepo",
   "private": true,
   "type": "module",
-  "description": "View-only 2D CAD viewer (DWG/DXF) for the web, with Vue and React components.",
+  "description": "View-only 2D/3D CAD viewer for the web (DXF, DWG, STL, OBJ), with Vue and React components.",
   "license": "MIT",
   "packageManager": "pnpm@10.33.0",
   "engines": {
